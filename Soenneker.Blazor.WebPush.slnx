@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/.github/">
+    <File Path=".github/renovate.json" />
+  </Folder>
+  <Folder Name="/.github/workflows/">
+    <File Path=".github/workflows/build-and-test.yml" />
+    <File Path=".github/workflows/codeql.yml" />
+    <File Path=".github/workflows/publish-package.yml" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Soenneker.Blazor.WebPush/Soenneker.Blazor.WebPush.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Soenneker.Blazor.WebPush.Tests/Soenneker.Blazor.WebPush.Tests.csproj" />
+    <Project Path="test/Soenneker.Blazor.WebPush.Demo/Soenneker.Blazor.WebPush.Demo.csproj" />
+  </Folder>
+</Solution>

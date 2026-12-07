@@ -1,0 +1,26 @@
+@inherits LayoutComponentBase
+
+<Container>
+    <Div Space="Space.Y.Is6" Padding="Padding.Is6.OnY">
+        <Div Display="Display.Flex"
+             Flex="Flex.Wrap"
+             AlignUtility="Align.ItemsCenter.JustifyBetween"
+             Gap="Gap.Is3"
+             Border="Border.Is1.FromBottom"
+             BorderColor="BorderColor.Border"
+             Padding="Padding.Is4.FromBottom">
+            <H1 Margin="Margin.Is0" TextSize="TextSize.TwoXl" FontWeight="FontWeight.Semibold">
+                @DemoTitle
+            </H1>
+
+            <a href="@RepositoryUrl" target="_blank" rel="noreferrer">GitHub</a>
+        </Div>
+
+        @Body
+    </Div>
+</Container>
+
+@code {
+    private static string DemoTitle => typeof(MainLayout).Assembly.GetName().Name ?? "Soenneker Demo";
+    private const string RepositoryUrl = "https://github.com/soenneker/soenneker.blazor.webpush";
+}

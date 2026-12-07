@@ -1,0 +1,74 @@
+@page "/"
+@using System
+@using System.Threading.Tasks
+@using Soenneker.Blazor.WebPush.Abstract
+@inject IWebPush WebPush
+@inject IJSRuntime JS
+
+<PageTitle>Web Push subscriptions</PageTitle>
+<p role="status">@StatusText</p>
+@if (_status is { IsSupported: true, HasActiveWorker: true })
+{
+    @if (_status.IsSubscribed)
+    {
+        <button disabled="@_busy" @onclick="Disable">Disable notifications</button>
+    }
+    else if (_status.Permission != WebPushPermission.Denied)
+    {
+        <label for="server-key">VAPID public key</label>
+        <input id="server-key" @bind="_key" @bind:event="oninput" spellcheck="false" />
+        <button disabled="@(_busy || string.IsNullOrWhiteSpace(_key))" @onclick="Enable">Enable notifications</button>
+    }
+}
+@if (_error is not null)
+{
+    <p role="alert">@_error</p>
+}
+<button disabled="@_busy" @onclick="Refresh">Refresh status</button>
+
+@code {
+    private WebPushStatus? _status;
+    private string _key = "";
+    private bool _busy;
+    private string? _error;
+
+    private string StatusText => _status switch
+    {
+        null => "Checking browser support…",
+        { IsSupported: false } => "Web Push is unavailable in this browser or context.",
+        { HasActiveWorker: false } => "The service worker is not active yet.",
+        { } status when status.Permission == WebPushPermission.Denied => "Notifications are blocked. Change the site permission to enable them.",
+        { IsSubscribed: true } => "This browser is subscribed.",
+        _ => "This browser is ready to subscribe."
+    };
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        await Refresh();
+        StateHasChanged();
+    }
+
+    private Task Refresh() => Run(async () =>
+    {
+        try { await JS.InvokeVoidAsync("waitForDemoWorker"); }
+        catch (JSException ex) { throw new InvalidOperationException("Service worker registration failed.", ex); }
+    });
+
+    private Task Enable() => Run(async () => { await WebPush.Subscribe(_key.Trim()); });
+    private Task Disable() => Run(async () => { await WebPush.Unsubscribe(); });
+
+    private async Task Run(Func<Task> action)
+    {
+        if (_busy) return;
+        _busy = true;
+        _error = null;
+        try
+        {
+            try { await action(); }
+            finally { _status = await WebPush.GetStatus(); }
+        }
+        catch (Exception ex) { _error = ex.Message; }
+        finally { _busy = false; }
+    }
+}
