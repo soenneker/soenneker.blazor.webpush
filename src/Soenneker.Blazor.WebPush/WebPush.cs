@@ -1,6 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Soenneker.Blazor.WebPush.Abstract;
+using Soenneker.Dtos.WebPush.Subscriptions;
 
 namespace Soenneker.Blazor.WebPush;
 

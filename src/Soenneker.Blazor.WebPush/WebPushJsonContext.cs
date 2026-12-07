@@ -1,3 +1,4 @@
+using Soenneker.Dtos.WebPush.Subscriptions;
 using System.Text.Json.Serialization;
 
 namespace Soenneker.Blazor.WebPush;
