@@ -45,10 +45,10 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2825" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2829" />
         <PackageReference Include="Soenneker.Atomics.ValueBools" Version="11.0.59" />
-        <PackageReference Include="Soenneker.Dtos.WebPush.Subscriptions" Version="11.0.2" />
-        <PackageReference Include="Soenneker.Gen.EnumValues" Version="11.0.71" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ModuleImport" Version="11.0.1959" />
+        <PackageReference Include="Soenneker.Dtos.WebPush.Subscriptions" Version="11.0.4" />
+        <PackageReference Include="Soenneker.Gen.EnumValues" Version="11.0.72" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ModuleImport" Version="11.0.1962" />
     </ItemGroup>
 </Project>
