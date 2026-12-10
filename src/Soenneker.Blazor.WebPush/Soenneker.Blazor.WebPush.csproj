@@ -45,7 +45,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2838" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2840" />
         <PackageReference Include="Soenneker.Atomics.ValueBools" Version="11.0.60" />
         <PackageReference Include="Soenneker.Dtos.WebPush.Subscriptions" Version="11.0.5" />
         <PackageReference Include="Soenneker.Gen.EnumValues" Version="11.0.72" />
