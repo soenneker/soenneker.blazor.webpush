@@ -36,7 +36,10 @@ export async function getSubscription() {
 function decodePublicKey(value) {
     if (typeof value !== "string" || !/^[A-Za-z0-9_-]{87}=?$/.test(value))
         throw new TypeError("Expected a base64url-encoded uncompressed P-256 public key.");
-    const bytes = Uint8Array.from(atob(value.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    const decoded = atob(value.replace(/-/g, "+").replace(/_/g, "/"));
+    const bytes = new Uint8Array(decoded.length);
+    for (let i = 0; i < decoded.length; i++)
+        bytes[i] = decoded.charCodeAt(i);
     if (bytes.length !== 65 || bytes[0] !== 4)
         throw new TypeError("Expected an uncompressed P-256 public key.");
     return bytes;
