@@ -46,9 +46,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2881" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2882" />
         <PackageReference Include="Soenneker.Atomics.ValueBools" Version="11.0.63" />
-        <PackageReference Include="Soenneker.Dtos.WebPush.Subscriptions" Version="11.0.10" />
+        <PackageReference Include="Soenneker.Dtos.WebPush.Subscriptions" Version="11.0.11" />
         <PackageReference Include="Soenneker.Gen.EnumValues" Version="11.0.83" />
         <PackageReference Include="Soenneker.Blazor.Utils.ModuleImport" Version="11.0.1975" />
     </ItemGroup>
